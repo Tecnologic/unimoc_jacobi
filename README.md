@@ -442,3 +442,23 @@ The old KiCad 5 data (F730 logic board, as manufactured) is in
   - Symbols are relinked: `Device:CP` → `Device:C_Polarized`,
     `Device:Ferrite_Bead_Small` → `Device:FerriteBead_Small`,
     `Device:Jumper_NO_Small` → `Jumper:Jumper_2_Small_Open`.
+
+## License
+
+The hardware design (schematics, layout, footprints, production data and
+the enclosure) is released under the CERN Open Hardware Licence Version 2 -
+Permissive (CERN-OHL-P-2.0), see `LICENSE` (GPL-3.0 before 2026-11-29). The
+firmware in the unimoc repository is Apache-2.0. Datasheets in `datasheets/`
+belong to their manufacturers and are not covered.
+
+### Why permissive
+
+Use it, copy it, build it into your own product, commercial or not: that is
+what the licence is for, and you owe nothing back. The design is not secret
+know-how; much of it was made together with AI tools, and protecting it is
+worth less than making it easy to use.
+
+If you improve the board or fix a mistake, a pull request is very welcome,
+even a rough one. If you would rather not share it, that is fine too: a good
+idea we see in use gets rebuilt here, and maybe better. Either way the
+project gains, so just open a pull request.
