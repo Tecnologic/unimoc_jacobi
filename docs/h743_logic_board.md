@@ -100,7 +100,7 @@ the old 0.667 mΩ would have clipped at ±48 A, far below the 80 A peak phase
 current the old power stage runs. The drive is rated 36 V / 45 A on the
 battery side and 100 A peak phase current (where the target motors saturate),
 so the overcurrent trip sits at 120–130 A within the ±160 A range. Ratings,
-losses and cooling: [README, Ratings and limits](../README.md#ratings-and-limits).
+losses and cooling: [README, Ratings and limits](../README.md#ratings-and-limits), details in [design.md](design.md).
 
 ## 4. Peripherals
 
@@ -211,7 +211,7 @@ PC13–PC15, PD3–PD11, PD15, PE6–PE14, PH1.
   R1115 are reused for the PWM_EN optocoupler and its input resistor.
 - **New, still to draw:** quad comparator for the phase overcurrent, connector for an SPI angle sensor (SPI3), CAN STB.
 - **Layout:** LQFP100 (14 × 14 mm) instead of LQFP64; the logic board is laid
-  out again (rev 0.3, [README, PCB layout](../README.md#pcb-layout-rev-03)).
+  out again (rev 0.3, [design notes, PCB layout](design.md#pcb-layout-rev-03)).
 
 ## 7. Checks
 
