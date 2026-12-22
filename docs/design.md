@@ -325,6 +325,22 @@ footprint (hidden) for the BOM.
 - The `Part#` order numbers of Q`x`01–Q`x`04, C`x`07/C`x`09 and R`x`03–R`x`10
   on the power board are still empty.
 
+## Changes after rev 0.3
+
+- **Terminals J105–J109 (XFCN TT34086077-0910):** the rev 0.3 footprint had two
+  pins 5 mm apart on the centre line. The part is a U-shaped strip with **four**
+  pins, 5 mm apart along the strip and 7.4 mm across it (8.6 mm outside minus
+  the 1.2 mm strip, front view of `datasheets/screw_terminal_m3.pdf`). The
+  footprint now has four pads Ø 2.6 mm, drill 1.9 mm, at (±2.5, ±3.7) mm, silk
+  and courtyard grown to match. Ø 2.6 keeps 0.27 mm to the VSENSE_C pad of R105
+  next to J108 (Power class 0.25 mm); the phase terminals end 0.3 mm from the
+  right board edge. Rev 0.3 boards: cut the legs of one flank and solder the
+  terminal with two legs.
+- **Still to do in KiCad before ordering:** refill the zones (the pours in the
+  file still have the rev 0.3 fill around the old pads), run
+  `kicad-cli pcb drc --schematic-parity` and write the production data again with
+  `scripts/layout/export.py`. `production/jlcpcb/` is still rev 0.3.
+
 ## Production data
 
 [`production/jlcpcb/`](../production/jlcpcb) has one folder per board with the
