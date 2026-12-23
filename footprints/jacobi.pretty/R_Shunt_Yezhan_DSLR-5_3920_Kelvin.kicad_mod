@@ -118,4 +118,15 @@
 		(layers "F.Cu" "F.Paste" "F.Mask")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/jacobi.3dshapes/R_Shunt_Yezhan_DSLR-5_3920.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

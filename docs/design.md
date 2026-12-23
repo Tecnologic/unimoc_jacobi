@@ -341,6 +341,18 @@ footprint (hidden) for the BOM.
   `kicad-cli pcb drc --schematic-parity` and write the production data again with
   `scripts/layout/export.py`. `production/jlcpcb/` is still rev 0.3.
 
+## 3D models
+
+Every part has a 3D model, so `kicad-cli pcb export step jacobi.kicad_pcb`
+gives a STEP of both boards for mechanical CAD. Library parts use the KiCad
+STEP models (`${KICAD10_3DMODEL_DIR}`, no WRL). The terminals J105–J109, the
+shunts R`x`01 and the FETs Q`x`01–Q`x`04 use the models in
+`3dmodels/jacobi.3dshapes/` (`${KIPRJMOD}`), drawn from the datasheets with
+`python3 scripts/3d/models.py` (cadquery). The FETs are drawn as the real
+DFN5X6-8L package, not as the LFPAK56 the footprint is named after. Mounting
+holes, net ties and the solder jumper have no model. The enclosure
+RND 455-00370 is in `mechanical/enclosure/` and not attached to the board.
+
 ## Production data
 
 [`production/jlcpcb/`](../production/jlcpcb) has one folder per board with the
@@ -356,5 +368,6 @@ two boards and writes these files again.
 | [`datasheets/`](../datasheets) | Component datasheets |
 | [`docs/`](.) | These notes, board pictures, [H743 logic board concept](h743_logic_board.md) |
 | [`scripts/layout/`](../scripts/layout) | The scripts that generate the PCB layout and the production data |
+| [`3dmodels/jacobi.3dshapes/`](../3dmodels/jacobi.3dshapes) | STEP models drawn from the datasheets for parts without a KiCad library model (M3 terminal, 3920 shunt, NCEP6080AG DFN5x6), written by [`scripts/3d/models.py`](../scripts/3d/models.py) |
 | [`mechanical/`](../mechanical) | DXF exports of the power board, the cooler drawing, [`enclosure/`](../mechanical/enclosure) with STEP and DXF views of the RND 455-00370 |
 | [`production/`](../production) | Production data for JLCPCB |

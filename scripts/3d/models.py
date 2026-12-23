@@ -1,0 +1,104 @@
+"""3D models (STEP) for the parts in footprints/jacobi.pretty that have no KiCad library model.
+
+Run: python3 scripts/3d/models.py   (needs cadquery: pip install cadquery)
+Output: 3dmodels/jacobi.3dshapes/*.step
+
+KiCad model frame: origin = footprint origin, Z = 0 on the board top, mm,
++Y of the model = -Y of the footprint (KiCad flips Y between the 2D and 3D view).
+Every dimension below comes from the datasheet named in the function.
+"""
+from pathlib import Path
+import cadquery as cq
+
+OUT = Path(__file__).resolve().parents[2] / '3dmodels' / 'jacobi.3dshapes'
+
+TIN = cq.Color(0.82, 0.82, 0.80)
+COPPER = cq.Color(0.80, 0.50, 0.25)
+MOLD = cq.Color(0.10, 0.10, 0.10)
+ALLOY = cq.Color(0.45, 0.42, 0.38)
+STEEL = cq.Color(0.60, 0.62, 0.65)
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    return cq.Workplane('XY').box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+def save(asm, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    asm.export(str(OUT / f'{name}.step'))
+    print('wrote', OUT / f'{name}.step')
+
+
+def terminal_m3():
+    """XFCN TT34086077-0910, datasheets/screw_terminal_m3.pdf.
+
+    U-shaped strip 1.2 mm thick. Front view: 8.6 mm outside, 9.1 mm from top to the
+    pin tips, top 2.7 mm thick with the riveted washer, M3-6H. Side view: flank 7.7 mm
+    wide, 6 mm high at the outer edges (seating plane), 5.1 mm between the pins,
+    two pins 1.2 mm wide on 5 mm. Footprint: flanks along footprint Y at +-3.7 mm,
+    pins at X +-2.5 mm.
+    """
+    t, w, d, h = 1.2, 7.7, 8.6, 6.0            # strip, flank width (X), outside depth (Y), height
+    tip = 9.1 - h                               # pin length below the seating plane
+    strip = None
+    for s in (-1, 1):                           # flanks
+        y0 = s * d / 2 - (t if s > 0 else 0)
+        f = box(-w / 2, w / 2, y0, y0 + t, 0, h)
+        f = f.cut(box(-2.5 + 0.6, 2.5 - 0.6, y0 - 1, y0 + t + 1, 0, h - 5.1))   # gap between the pins
+        for px in (-2.5, 2.5):                  # pins with round tips
+            pin = box(px - 0.6, px + 0.6, y0, y0 + t, -tip + 0.6, 0.01)
+            pin = pin.union(cq.Workplane('XZ').center(px, -tip + 0.6).circle(0.6).extrude(-t).translate((0, y0, 0)))
+            f = f.union(pin)
+        strip = f if strip is None else strip.union(f)
+    top = box(-w / 2, w / 2, -d / 2, d / 2, h - t, h)
+    strip = strip.union(top)
+    strip = strip.edges('|X and >Z').fillet(1.5)                # outer bends
+    washer = box(-2.5, 2.5, -d / 2 + t, d / 2 - t, h - 2.7, h - t)
+    hole = cq.Workplane('XY').circle(1.25).extrude(10).translate((0, 0, -1))   # M3 core
+    strip, washer = strip.cut(hole), washer.cut(hole)
+    asm = cq.Assembly(name='TT34086077-0910')
+    asm.add(strip, name='strip', color=TIN)
+    asm.add(washer, name='washer', color=STEEL)
+    save(asm, 'Terminal_M3_XFCN_TT34086077-0910')
+
+
+def shunt_3920():
+    """Yezhan DSLR-M/K-5 (3920), Yezhan DSLR datasheet (LCSC): W 10.0, A 2.2
+    (terminal), C 5.1 (width), H 0.5 mm. Flat alloy strip, copper terminals at both ends.
+    The height of the alloy element is not given separately; H is used for the whole part.
+    """
+    L, A, C, H = 10.0, 2.2, 5.1, 0.5
+    asm = cq.Assembly(name='DSLR-5_3920')
+    for s in (-1, 1):
+        x0 = s * L / 2 if s < 0 else L / 2 - A
+        asm.add(box(x0, x0 + A, -C / 2, C / 2, 0, H), name=f'term{s}', color=TIN)
+    asm.add(box(-L / 2 + A, L / 2 - A, -C / 2, C / 2, 0, H), name='element', color=ALLOY)
+    save(asm, 'R_Shunt_Yezhan_DSLR-5_3920')
+
+
+def dfn5x6_ncep6080ag():
+    """NCE NCEP6080AG, DFN5X6-8L, datasheets/NCEP6080AG.pdf page 6 (nominal values):
+    D 5.02 (along the pin rows), E 6.05, A 0.95, A3 0.254, b 0.40, e 1.27, L 0.635,
+    k 1.29, D1 4.01. Placed on footprint jacobi:LFPAK56_ThermalVias-1: pins 1-4
+    (S, S, S, G) at footprint X -2.835, Y -1.905 ... +1.905, drain to +X.
+    """
+    D, E, A, A3, b, e, L, k, D1 = 5.02, 6.05, 0.95, 0.254, 0.40, 1.27, 0.635, 1.29, 4.01
+    xs = -E / 2
+    metal = None
+    for i in range(4):                          # pin 1 at footprint Y -1.905 = model Y +1.905
+        y = 1.5 * e - i * e
+        p = box(xs, xs + L, y - b / 2, y + b / 2, 0, A3)
+        metal = p if metal is None else metal.union(p)
+    metal = metal.union(box(xs + L + k, E / 2, -D1 / 2, D1 / 2, 0, A3))     # drain pad and tabs
+    mold = box(-E / 2, E / 2, -D / 2, D / 2, 0, A).cut(metal)
+    mold = mold.cut(cq.Workplane('XY').circle(0.3).extrude(0.1).translate((xs + 0.7, 1.5 * e, A - 0.05)))  # pin 1 dot
+    asm = cq.Assembly(name='NCEP6080AG')
+    asm.add(mold, name='mold', color=MOLD)
+    asm.add(metal, name='leadframe', color=TIN)
+    save(asm, 'DFN5x6-8L_NCEP6080AG')
+
+
+if __name__ == '__main__':
+    terminal_m3()
+    shunt_3920()
+    dfn5x6_ncep6080ag()

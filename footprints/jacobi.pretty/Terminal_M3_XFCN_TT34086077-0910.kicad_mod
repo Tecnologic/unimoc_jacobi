@@ -94,4 +94,15 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 	)
+	(model "${KIPRJMOD}/3dmodels/jacobi.3dshapes/Terminal_M3_XFCN_TT34086077-0910.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
