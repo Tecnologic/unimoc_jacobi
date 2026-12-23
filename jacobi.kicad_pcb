@@ -30999,6 +30999,28 @@
 			(uuid "19b85bef-118d-4cd4-bdc3-902110f8f1d1")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/jacobi.3dshapes/Enclosure_RND_455-00370.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "${KIPRJMOD}/3dmodels/jacobi.3dshapes/Cooler_UNIMOC_10mm_Alu.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")

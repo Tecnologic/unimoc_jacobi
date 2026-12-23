@@ -98,7 +98,56 @@ def dfn5x6_ncep6080ag():
     save(asm, 'DFN5x6-8L_NCEP6080AG')
 
 
+# ---------------------------------------------------------------- housing
+# Stack under the power board (owner, 2026-12-23): enclosure floor, 10 mm
+# aluminium block (mechanical/KühlerUNIMOC10mmAlu.dxf), power board. The block
+# covers every board hole except the four enclosure holes of N101.
+# Both models are attached to N101 (footprint jacobi:RND-455-00370, power board
+# at (274.6, 59.5), rotation 0) and are written in that footprint's model frame.
+ROOT = Path(__file__).resolve().parents[2]
+PCB_T = 1.6                                  # board thickness (jacobi.kicad_pcb setup)
+BLOCK_T = 10.0                               # aluminium block
+N101 = (274.6, 59.5)                         # footprint position on the board
+ENCL_CENTER = (51.5, 39.0)                   # enclosure centre in N101 coordinates (corner bosses 0/103 x 0/78)
+BLOCK_CENTER = (326.3, 98.5)                 # block centre on the board: its three M3 holes sit on H104, H105, H107
+ENCL_FLOOR = -47.5                           # inner floor of the enclosure STEP (Y axis is the height there)
+
+
+def enclosure():
+    """RND 455-00370, mechanical/enclosure/enclosure_rnd_455-00370.stp: X 115, Z 90,
+    Y -50 (outside floor) .. 0 (rim), lid 0..5, inner floor at Y -47.5. Rotated so
+    its Y becomes the board Z, the inner floor at the bottom of the block."""
+    s = cq.importers.importStep(str(ROOT / 'mechanical/enclosure/enclosure_rnd_455-00370.stp'))
+    z_floor = -PCB_T - BLOCK_T
+    asm = cq.Assembly(name='RND_455-00370')
+    for i, so in enumerate(s.solids().vals()):
+        so = so.rotate((0, 0, 0), (1, 0, 0), 90).translate((ENCL_CENTER[0], -ENCL_CENTER[1], z_floor - ENCL_FLOOR))
+        asm.add(cq.Workplane().add(so), name=('lid', 'box')[i] if i < 2 else f'part{i}',
+                color=cq.Color(0.75, 0.76, 0.78, 0.35 if i == 0 else 1.0))
+    save(asm, 'Enclosure_RND_455-00370')
+
+
+def cooler_block():
+    """Aluminium block 10 mm, outline and holes from mechanical/KühlerUNIMOC10mmAlu.dxf:
+    67 x 80 mm, corners r 5, three holes 2.5 mm (M3 core), modelled through."""
+    import ezdxf
+    from ezdxf import path as dpath
+    msp = ezdxf.readfile(str(ROOT / 'mechanical/KühlerUNIMOC10mmAlu.dxf')).modelspace()
+    poly = next(e for e in msp if e.dxftype() == 'LWPOLYLINE')
+    pts = [(v.x, v.y) for v in dpath.make_path(poly).flattening(0.02)]
+    cx, cy = BLOCK_CENTER[0] - N101[0], -(BLOCK_CENTER[1] - N101[1])   # DXF y is up like the model y
+    z0 = -PCB_T - BLOCK_T
+    blk = cq.Workplane('XY').polyline(pts).close().extrude(BLOCK_T)
+    for c in (e for e in msp if e.dxftype() == 'CIRCLE'):
+        blk = blk.cut(cq.Workplane('XY').center(c.dxf.center.x, c.dxf.center.y).circle(c.dxf.radius).extrude(BLOCK_T))
+    asm = cq.Assembly(name='Cooler_10mm')
+    asm.add(blk.translate((cx, cy, z0)), name='block', color=cq.Color(0.70, 0.72, 0.75))
+    save(asm, 'Cooler_UNIMOC_10mm_Alu')
+
+
 if __name__ == '__main__':
     terminal_m3()
     shunt_3920()
     dfn5x6_ncep6080ag()
+    enclosure()
+    cooler_block()

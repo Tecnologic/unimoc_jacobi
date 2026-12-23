@@ -218,4 +218,14 @@
   (pad 1 thru_hole circle (at 90 3 90) (size 5.5 5.5) (drill 4) (layers *.Cu *.Mask))
   (pad 1 thru_hole circle (at 90 75 90) (size 5.5 5.5) (drill 4) (layers *.Cu *.Mask))
   (pad 1 thru_hole circle (at 13 75 90) (size 5.5 5.5) (drill 4) (layers *.Cu *.Mask))
+  (model "${KIPRJMOD}/3dmodels/jacobi.3dshapes/Enclosure_RND_455-00370.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
+  (model "${KIPRJMOD}/3dmodels/jacobi.3dshapes/Cooler_UNIMOC_10mm_Alu.step"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
 )

@@ -350,8 +350,16 @@ shunts R`x`01 and the FETs Q`x`01–Q`x`04 use the models in
 `3dmodels/jacobi.3dshapes/` (`${KIPRJMOD}`), drawn from the datasheets with
 `python3 scripts/3d/models.py` (cadquery). The FETs are drawn as the real
 DFN5X6-8L package, not as the LFPAK56 the footprint is named after. Mounting
-holes, net ties and the solder jumper have no model. The enclosure
-RND 455-00370 is in `mechanical/enclosure/` and not attached to the board.
+holes, net ties and the solder jumper have no model.
+
+N101 (the enclosure outline RND 455-00370) carries the enclosure and the
+10 mm aluminium block between power board and enclosure floor
+(`mechanical/KühlerUNIMOC10mmAlu.dxf`, 67 × 80 mm, three M3 holes on H104,
+H105, H107). Stack: enclosure inner floor, block, power board, so the board
+bottom is 10 mm above the inner floor. The four enclosure holes of N101 are
+outside the block; the bosses there end 7.75 mm below the board. To export
+only the boards, switch off the two models of N101 (footprint properties,
+3D models, "Show").
 
 ## Production data
 
