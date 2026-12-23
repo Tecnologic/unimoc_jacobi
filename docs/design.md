@@ -99,6 +99,42 @@ has to sit in between (25 µm polyimide film or a 0.15–0.2 mm ceramic-filled
 pad); thermally that is about the same as mask and paste, but the isolation is
 reliable. Avoid metal-filled pastes there.
 
+## DC link capacitors and motor inductance
+
+Each phase has four **ceramics** (C`x`04, C`x`10–C`x`12, 10 µF 100 V X7R 2220,
+twelve in total) that carry the PWM ripple, and one Nichicon **GYA1J560MCQ1GS**
+(C`x`07, 56 µF, 63 V, 1.4 A rms,
+[datasheet](../datasheets/GYA1J560MCQ1GS.pdf)) as bulk capacitor. R`x`15
+(**1 Ω, 2 W, 2512**) in series with it damps the resonance of the ceramics with the
+battery cable and keeps the ripple current out of the electrolytic. Without it the
+three electrolytics would take 4.7 A each at 40 A and 40 kHz (0.9 A with it), and
+connecting a 42 V battery would ring to about 60 to 70 V at the 60 V FETs with 1 to
+4 µH of cable (about 55 V with it; simulated with a constant 5 µF per ceramic). All parts are
+lower than or as high as before, so they still fit under the logic board.
+
+Peak phase current at which a limit is reached, calculated for SVPWM, 42 V, the worst
+modulation, 0.3–4 µH battery cable and 4–6 µF left per ceramic at 42 V (estimate):
+
+| PWM | Rating of the electrolytic | 3 V peak to peak on +BATT |
+|---|---|---|
+| 16 kHz | 16 A | 14 A |
+| 20 kHz | 20 A | 17 A |
+| **32 kHz** | 41 A | 33 A |
+| **40 kHz** | 60 A | 47 A |
+| 48 kHz | 79 A | 61 A |
+
+**The firmware must not go below 32 kHz; 40 kHz is the recommended default.** Above
+about 48 kHz the switching losses limit the current instead. Below 32 kHz the ripple
+comes close to the resonance with the battery cable. `dtc_f_pwm` has to follow the
+real PWM frequency. To be measured on the first sample: ripple on +BATT, battery
+ripple current, temperature of R`x`15.
+
+The motor inductance hardly changes the capacitor current. It sets the phase
+ripple: at most about 350 A / L[µH] peak to peak (42 V, 20 kHz, L per phase),
+so 35 A at 10 µH, 17 A at 20 µH, 12 A at 30 µH. Use **20 µH per phase or more**;
+10 µH is the lower limit (109 A peak at 100 A, against the 120 A trip, and
+little margin for the current control).
+
 ## Current sensing
 
 One 0.5 mΩ 3920 shunt per phase (Yezhan DSLR-M-5-0.5F, LCSC `C41382689`,
@@ -247,8 +283,9 @@ headers are on the bottom.
 - The second low-side FET of each phase has its gate parts in the centre
   column below the mounting holes H105/H106, which block the direct way.
 - INA240: above its shunt, inputs facing it, the sense pair runs under the
-  shunt and the amplifier. The phase outputs cross the analog signals only on
-  inner layer 1, in the analog ground plane.
+  shunt and the amplifier. I_A, I_C and VSENSE_A pass
+  beside the phase output pours (Inner 2, bottom), so the analog ground plane
+  on Inner 1 has no tracks.
 - The PWM inputs and the +12P trunk on the left are routed by hand; the scripts
   take them from `scripts/layout/owner_tracks.json`. The +12P trunk is 1 mm
   wide where the clearance allows it, like +12V on the logic board.
@@ -303,7 +340,7 @@ dividers. On the power board every FET is labelled the same way: its two gate
 resistors in line with their rows, the FET name upright on the outer side of
 its column. Net ties carry no designator. Each connector carries its
 designator and function (`J501 ENABLE`, `J1103 CAN IN`, ...). Both boards are
-marked `UNIMOC JACOBI` / `rev 0.3` in two lines. Pictures:
+marked `UNIMOC JACOBI` / `rev 0.4` in two lines. Pictures:
 [logic](logic_silkscreen.png), [power](power_silkscreen.png).
 
 The bottom side of the logic board names every pin of the external connectors
@@ -322,33 +359,142 @@ footprint (hidden) for the BOM.
 - The height under the logic board (pin header and socket give about 11 mm)
   against the electrolytic capacitors (10.5 mm) and the terminal screws.
 - The 3D fit in the housing and the direction of the edge connectors.
-- The `Part#` order numbers of Q`x`01–Q`x`04, C`x`07/C`x`09 and R`x`03–R`x`10
+- The `Part#` order numbers of Q`x`01–Q`x`04 and R`x`03–R`x`10
   on the power board are still empty.
 
-## Changes after rev 0.3
+## Changes in rev 0.4
 
 - **Terminals J105–J109 (XFCN TT34086077-0910):** the rev 0.3 footprint had two
   pins 5 mm apart on the centre line. The part is a U-shaped strip with **four**
   pins, 5 mm apart along the strip and 7.4 mm across it (8.6 mm outside minus
   the 1.2 mm strip, front view of `datasheets/screw_terminal_m3.pdf`). The
-  footprint now has four pads Ø 2.6 mm, drill 1.9 mm, at (±2.5, ±3.7) mm, silk
-  and courtyard grown to match. Ø 2.6 keeps 0.27 mm to the VSENSE_C pad of R105
-  next to J108 (Power class 0.25 mm); the phase terminals end 0.3 mm from the
-  right board edge. Rev 0.3 boards: cut the legs of one flank and solder the
-  terminal with two legs.
-- **Still to do in KiCad before ordering:** refill the zones (the pours in the
-  file still have the rev 0.3 fill around the old pads), run
-  `kicad-cli pcb drc --schematic-parity` and write the production data again with
-  `scripts/layout/export.py`. `production/jlcpcb/` is still rev 0.3.
+  footprint now has four pads Ø 2.6 mm, drill 1.9 mm, at (±2.5, ±3.7) mm. Rev 0.3
+  boards: cut the legs of one flank and solder the terminal with two legs.
+- **Terminals turned by 90° and moved outwards.** The pins stand out 1.5 mm below
+  the board, and the aluminium block (67 × 79.5 mm, right edge 32 mm from H106,
+  so x = 292.55 to 359.55) lies against it; the inner pins would have shorted
+  +BATT, GNDPWR and the phases to the block. Now pin to block is at least 1.05 mm
+  (J105, J109) and 1.45 mm (J106–J108), solder pad to block 0.35 mm and 0.75 mm.
+  The insulating pad has to reach past the block edge on the battery side.
+  The courtyard of the footprint is the body plus 0.25 mm, because J107 sits
+  between J104 and J110.
+- The tracks and pours around the terminals (+12P, PWM_AH, PWM_AL, PWM_CH, PWM_CL,
+  I_C, VSENSE_A) follow; [`fix_terminals.py`](../scripts/layout/fix_terminals.py)
+  did this on the routed board, because `build.py` would drop the wiring fixed by hand.
+- **Signal tracks moved out of the large pours** (same script). J105: PWM_AL,
+  PWM_AH and +12P (0.8 mm there) pass between the pins on Inner 1, so the bottom
+  +BATT pour reaches all four pins. J109: +12P runs on the top (0.6 to 0.8 mm), the
+  bottom GNDPWR pour is whole. Analog part: no track on Inner 1 any more; I_A and
+  I_C run on Inner 2 and VSENSE_A on the bottom, beside the phase pours
+  and not across them. The gate pairs LO/VSS (Inner 1) and HO/HS (Inner 2) stay:
+  they need the short, tightly coupled loop, and the switch node pour on the bottom
+  is whole.
+- **Switch nodes** ([`fix_switch_nodes.py`](../scripts/layout/fix_switch_nodes.py),
+  run once after `fix_terminals.py`): the gate parts R`x`09 and R`x`13 stand upright,
+  so the switch node pour on the top runs through between the two FET pairs
+  (narrowest point 1.1 mm; most of the current uses the bottom and Inner 2). The
+  LO/VSS pair on Inner 1 moved up by 1.26 mm, which makes room for more vias at the
+  high-side source pins (Q`x`01: 10 instead of 2, Q`x`03: 12 instead of 2). Calculated DC
+  resistance to the shunt (1 oz, 80 °C), phase A: Q201 1.26 → 1.04 mΩ, Q203
+  0.66 → 0.57 mΩ.
+- **+3.3VA** to U202 runs on the top; on the bottom only bridges of 1.6 to 8.7 mm
+  below the sense lines of the shunts and below I_B are left.
+- **Battery to phase path** ([`fix_power_path.py`](../scripts/layout/fix_power_path.py),
+  run once after `fix_switch_nodes.py`): +BATT has a second bus on the bottom, left
+  of the FETs, in parallel to the plane on Inner 2. Calculated from J105 over
+  high-side FET (without R_DS(on)) and shunt (without 0.5 mΩ) to the terminal,
+  1 oz, 80 °C: phase A 1.48 → 1.39 mΩ, B 2.43 → 1.76 mΩ, C 4.05 → 2.50 mΩ. The
+  insulating pad on the block now also covers this +BATT area.
+- **Shunts in line with the terminals:** J106 and J108 moved to their shunts, R301
+  (with U302 and C305) moved up 3.35 mm to J107. Offset 0.3 / 0 / 0 mm.
+- **DC link** ([`fix_dc_link.py`](../scripts/layout/fix_dc_link.py), run once after
+  `fix_power_path.py`): C209/C309/C409 are replaced by nine 2220 ceramics, and the
+  other three electrolytics are damped by 1 Ω each, see
+  [DC link capacitors](#dc-link-capacitors-and-motor-inductance). Same pattern in every
+  phase, repeated at 26.4 mm: electrolytic, resistor centred below it, C`x`10 and
+  C`x`11 side by side below that, vias in rows. The third ceramic C`x`12 stands between
+  the FETs right below C`x`04, turned round so that both +BATT pads meet at the high-side
+  drains. Battery to phase now 1.43 / 1.79 / 2.52 mΩ (A / B / C). Commutation loop
+  (filament model with FET leads and capacitor body) 3.98 → 3.73 nH in phase B and
+  3.89 → 3.61 nH in phase C; phase A is not calculated.
+- **H106** stays where it is but has the smaller land of H104/H107 (M3 screw with an
+  ISO 14580 head, **no large washer**). C304 and C312 sit 0.3 mm higher than in the
+  other phases to clear it.
+- **The FETs stay where they are**, see
+  [Power stage variants](#power-stage-variants-evaluated) for the alternatives.
+- **Licence marking** ([`fix_licence.py`](../scripts/layout/fix_licence.py), run once
+  after `fix_dc_link.py`): open source hardware gear, `CERN-OHL-P-2.0` and the
+  repository address on both boards, on top. Only the address of the power board is on
+  the bottom, left of the aluminium block, because the top has no room for it.
+- **USB socket J602** ([`fix_usb.py`](../scripts/layout/fix_usb.py), run once after
+  `fix_licence.py`) moved 1.06 mm outwards. It now stands 0.49 mm over the board edge as
+  the [drawing](../datasheets/ubs-c-connector.pdf) asks for (pegs 5.79 mm from the edge);
+  before it ended 0.57 mm inside the board, where a thick plug can hit the board. Its
+  silkscreen is cut at the edge, so DRC reports the footprint as different from the library.
+- **Still to do before ordering:** check the remaining footprints (AGENTS.md) and
+  write the production data again with `scripts/layout/export.py`.
+  `production/jlcpcb/` is still rev 0.3.
+
+## Power stage variants evaluated
+
+Compared in December 2026, in case the measurements on rev 0.3 call for another
+layout. **Built: variant 1.** The numbers come from simplified half bridges (plain
+rectangular pours, 1 oz, 20 °C, one phase of 26.4 mm, without gate wiring and terminals), so
+they only serve to compare the variants with each other. The real board is higher: 3.6 to 3.7 nH
+for variant 1. "HS path" is +BATT to high-side FET to shunt, "LS path" is shunt to
+low-side FET to GNDPWR, both without the FETs. The loop is for both FET pairs switching
+together, in brackets each pair alone (left / right).
+
+| | Variant | Ceramics at the FETs | Loop | HS path | LS path |
+|---|---|---|---|---|---|
+| **1** | FETs as they are, two ceramics upright in the centre column | 2 | 1.92 nH (2.8 / 3.0) | 0.68 mΩ | 0.56 mΩ |
+| 2 | FET columns closed up (11.6 mm pitch), ceramics left of them beside the electrolytics | 2 | 2.07 nH (2.1 / 3.0) | not calculated | not calculated |
+| 3 | FETs turned, high side left, low side right, phase as a vertical strip between them | 1 | 2.80 nH (3.3 / 4.1) | 0.44 mΩ | 1.65 mΩ |
+| 4 | FETs as they are, three ceramics lying across the centre column | 3 | 2.11 nH (3.0 / 3.6) | 0.74 mΩ | 0.58 mΩ |
+| 5a | High side left, low side right, drain and source facing three lying ceramics; phase on Inner 1, GNDPWR on Inner 2 | 3 | **1.57 nH** (2.1 / 2.2) | 1.62 mΩ | 1.30 mΩ |
+| 5b | as 5a, phase on the bottom only, GNDPWR on Inner 1 | 3 | 2.09 nH (2.6 / 2.7) | 1.74 mΩ | 1.23 mΩ |
+| 5c | as 5b, phase also on Inner 2 between the FET rows | 3 | 2.81 nH (3.4 / 3.7) | 1.75 mΩ | 1.23 mΩ |
+
+With one ceramic variant 1 has 2.30 nH, the fair comparison for variant 3.
+
+- **Variant 2** needs H105 and H106 out of the centre column: the gap between the columns
+  is 8.4 mm and each hole takes 7 mm. The right FET pair is fed from one side only.
+- **Variant 3** has the phase strip where the ceramics should be, so only one fits per
+  phase. It needs H105 and H106 moved as well.
+- **Variant 4** puts three ceramics in one row and fits between the holes as they are, but the
+  four gate resistors in the centre column (R`x`07, R`x`09, R`x`13, R`x`14) have to move.
+- **Variant 5** fits between the holes too. The thermal vias of the high-side FETs are
+  at +BATT and block the phase on every other layer, only strips between the FET rows
+  are left. That costs roughly 2 W more per phase at 50 A. The whole power stage has to be
+  laid out again.
+
+**New places for the holes**, if a variant needs them (checked for parts on both boards,
+not laid out): H105 at about (347, 81), together with H101 on the logic board at about
+(243, 81); H106 at about (347, 105). The old holes are 27 and 21 mm away, enough to drill and tap the block
+again. The copper there is the analog `GND`, so the holes must be isolated, or the
+block would connect `GND` and `GNDPWR`. Both screws would then sit beside the FETs
+instead of between them, with less pressure on the left column.
+
+**What to measure on rev 0.3, and what it would mean.** Rev 0.3 still has the old capacitors
+and pours, so compare trends, not absolute values.
+
+| Finding | Look at |
+|---|---|
+| Drain-source overshoot too close to 60 V, and slower gate drive costs too much loss | variant 5a, the only one with a clearly smaller loop |
+| Copper between battery, FETs and shunt too hot | stay with variant 1, add copper; variants 3 and 5 have more resistance |
+| Left and right FET of a pair differ in temperature or waveform | keep the ceramics between the columns (1 or 5a), not variant 2 or 3 |
+| FETs in the middle badly pressed onto the block | keep H105 and H106 between the columns |
 
 ## 3D models
 
 Every part has a 3D model, so `kicad-cli pcb export step jacobi.kicad_pcb`
 gives a STEP of both boards for mechanical CAD. Library parts use the KiCad
 STEP models (`${KICAD10_3DMODEL_DIR}`, no WRL). The terminals J105–J109, the
-shunts R`x`01 and the FETs Q`x`01–Q`x`04 use the models in
+shunts R`x`01, the FETs Q`x`01–Q`x`04, the USB socket J602, the inductor L502, the
+oscillator X601 and the optocoupler U1102 use the models in
 `3dmodels/jacobi.3dshapes/` (`${KIPRJMOD}`), drawn from the datasheets with
-`python3 scripts/3d/models.py` (cadquery). The FETs are drawn as the real
+`python3 scripts/3d/models.py` (cadquery). On Arch the library models are a package of their
+own, `kicad-library-3d`. The FETs are drawn as the real
 DFN5X6-8L package, not as the LFPAK56 the footprint is named after. Mounting
 holes, net ties and the solder jumper have no model.
 

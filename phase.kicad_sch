@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Phase")
-		(date "2026-11-05")
-		(rev "1")
+		(date "2026-12-23")
+		(rev "0.4")
 	)
 	(lib_symbols
 		(symbol "Amplifier_Current:INA240A1PW"
@@ -2680,7 +2680,7 @@
 		)
 		(uuid "09da09f5-a44a-448d-a63d-e3cdaeccf30c")
 	)
-	(text "R201 shunt with U202 INA240 (output I). D201 / C203 bootstrap. C204/C207/C209 DC link."
+	(text "R201 shunt with U202 INA240 (output I). D201 / C203 bootstrap. C204/C210-C212 DC link, C207 bulk capacitor damped by R215 (1R)."
 		(exclude_from_sim no)
 		(at 25.4 138.5 0)
 		(effects
@@ -2761,12 +2761,6 @@
 		(uuid "2d6fad21-e018-4e98-860c-00cf6bd744c0")
 	)
 	(junction
-		(at 240.03 45.72)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3d81cf6d-351f-4a25-96cf-b0f26233d30e")
-	)
-	(junction
 		(at 54.61 91.44)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2795,12 +2789,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "74894f50-0a5e-4d52-a24d-1cc5cbac2b7c")
-	)
-	(junction
-		(at 231.14 45.72)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "77a68925-b099-49f4-8bae-c9df49a5b6ff")
 	)
 	(junction
 		(at 194.31 91.44)
@@ -2970,16 +2958,6 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 27.94) (xy 247.65 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "120f58bc-71e6-4940-8551-99f336c47f66")
-	)
-	(wire
-		(pts
 			(xy 175.26 91.44) (xy 171.45 91.44)
 		)
 		(stroke
@@ -3030,26 +3008,6 @@
 	)
 	(wire
 		(pts
-			(xy 247.65 45.72) (xy 247.65 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "23817a91-8fd1-4385-8c67-23e722a4cdc7")
-	)
-	(wire
-		(pts
-			(xy 231.14 45.72) (xy 240.03 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27fce91d-4971-4cb5-897b-c82029e6ba54")
-	)
-	(wire
-		(pts
 			(xy 185.42 86.36) (xy 185.42 91.44)
 		)
 		(stroke
@@ -3057,16 +3015,6 @@
 			(type default)
 		)
 		(uuid "2b45e2dd-ef62-4de2-b547-6a5973cd5e61")
-	)
-	(wire
-		(pts
-			(xy 240.03 27.94) (xy 247.65 27.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2f08e832-12e4-44ac-8b3f-608db89dcff5")
 	)
 	(wire
 		(pts
@@ -3297,16 +3245,6 @@
 			(type default)
 		)
 		(uuid "844bac38-507e-4c0f-9833-810f258d76a4")
-	)
-	(wire
-		(pts
-			(xy 240.03 45.72) (xy 247.65 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "894187f6-a80c-4c39-8626-7fd5d53a40aa")
 	)
 	(wire
 		(pts
@@ -3597,16 +3535,6 @@
 			(type default)
 		)
 		(uuid "dc370e54-8b99-434a-9ca0-979f9952e874")
-	)
-	(wire
-		(pts
-			(xy 240.03 40.64) (xy 240.03 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0909b4f-3ac6-46c2-9346-99470bfd08ba")
 	)
 	(wire
 		(pts
@@ -3922,6 +3850,570 @@
 		)
 		(uuid "b33ba3ad-f098-4ca0-970f-d479d5405d35")
 	)
+	(wire
+		(pts
+			(xy 231.14 48.26) (xy 240.03 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae9fecfe-97ac-4a64-ba74-584366f59051")
+	)
+	(wire
+		(pts
+			(xy 240.03 48.26) (xy 250.19 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6637b3d-afea-4dfb-be40-7ad32a4a3b5d")
+	)
+	(wire
+		(pts
+			(xy 240.03 27.94) (xy 250.19 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2d7dcb8-5fd9-4c50-bd5d-8597e0932f49")
+	)
+	(wire
+		(pts
+			(xy 250.19 48.26) (xy 260.35 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ed4a6a3-2eee-4acf-ba43-ccb699ea19e1")
+	)
+	(wire
+		(pts
+			(xy 250.19 27.94) (xy 260.35 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "569a45b4-08cb-404d-a2b1-52339bfa723b")
+	)
+	(wire
+		(pts
+			(xy 260.35 48.26) (xy 270.51 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39936d92-a75d-47ec-86d1-23251afb6d72")
+	)
+	(wire
+		(pts
+			(xy 260.35 27.94) (xy 270.51 27.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "facb3369-9fe1-4793-b7e9-ef80b12fedef")
+	)
+	(wire
+		(pts
+			(xy 250.19 27.94) (xy 250.19 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "491844d9-c9c6-4c9f-8b4f-dfc661c9cc73")
+	)
+	(wire
+		(pts
+			(xy 250.19 40.64) (xy 250.19 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6aa9390f-6e3b-4cae-871c-7ad42d27c521")
+	)
+	(wire
+		(pts
+			(xy 260.35 27.94) (xy 260.35 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fca91b6c-74b9-4e03-a1a4-41e225408553")
+	)
+	(wire
+		(pts
+			(xy 260.35 40.64) (xy 260.35 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5f4f04bb-6138-428e-bf04-def8c7ac09ba")
+	)
+	(wire
+		(pts
+			(xy 270.51 27.94) (xy 270.51 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1830a0b-20cd-45b7-8c86-c8ab1fb6cfb2")
+	)
+	(wire
+		(pts
+			(xy 270.51 40.64) (xy 270.51 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91226153-9158-40d4-aacd-97715085a344")
+	)
+	(junction
+		(at 231.14 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f5fe4ed4-9a86-4a34-861e-6f2db78378fa")
+	)
+	(junction
+		(at 240.03 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a0ef1948-b04f-4201-a85f-54726e447622")
+	)
+	(junction
+		(at 250.19 27.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7e50c8d0-4c06-4530-8d3a-b2b12d93f77c")
+	)
+	(junction
+		(at 250.19 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "de2acd26-9248-4d5a-ad6c-5868bdcf62c6")
+	)
+	(junction
+		(at 260.35 27.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f28a35f3-3a4a-41bb-aa22-b9fe46acb98f")
+	)
+	(junction
+		(at 260.35 48.26)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "463b42a6-4230-4413-adc9-4ed57cb3d175")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 250.19 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "33f8b57b-e208-449e-b143-7f6bb58d5b96")
+		(property "Reference" "C210"
+			(at 248.92 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 251.46 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "jacobi:C_2220_5650Metric"
+			(at 251.1552 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 250.19 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 250.19 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part#" "FS55X106K101EHG"
+			(at 246.38 38.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c3949bad-8723-40b7-9c2a-4aa4983b0dbe")
+		)
+		(pin "2"
+			(uuid "e69726f2-8a75-4eac-b566-e895f935b767")
+		)
+		(instances
+			(project "jacobi"
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c4a"
+					(reference "C210")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c50"
+					(reference "C310")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c56"
+					(reference "C410")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 260.35 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f6ef152d-c3cc-4cbd-8ef3-3ce886c54922")
+		(property "Reference" "C211"
+			(at 259.08 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 261.62 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "jacobi:C_2220_5650Metric"
+			(at 261.3152 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 260.35 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 260.35 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part#" "FS55X106K101EHG"
+			(at 256.54 38.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ba64b263-7f7d-4e0e-b1a1-84c9af57f91c")
+		)
+		(pin "2"
+			(uuid "1bb89582-f448-4558-b2cd-026b20245158")
+		)
+		(instances
+			(project "jacobi"
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c4a"
+					(reference "C211")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c50"
+					(reference "C311")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c56"
+					(reference "C411")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 270.51 36.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6df38f61-cfc8-4fdd-89e8-d0960799f173")
+		(property "Reference" "C212"
+			(at 269.24 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 271.78 35.56 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "jacobi:C_2220_5650Metric"
+			(at 271.4752 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 270.51 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 270.51 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part#" "FS55X106K101EHG"
+			(at 266.7 38.1 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6bbdfe60-7000-42c0-94c8-17698a662f95")
+		)
+		(pin "2"
+			(uuid "0bd5b059-0971-4ff0-b05f-611660de9f60")
+		)
+		(instances
+			(project "jacobi"
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c4a"
+					(reference "C212")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c50"
+					(reference "C312")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c56"
+					(reference "C412")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 240.03 44.45 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "60082093-0f57-456e-8b97-42ca5de1eff7")
+		(property "Reference" "R215"
+			(at 240.03 46.99 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1R 2W"
+			(at 242.316 46.228 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+			(at 238.252 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 240.03 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 240.03 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Part#" "CRM2512-FX-1R00ELF"
+			(at 240.03 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "2ce8b3bb-9b9b-464f-bace-f109db17721c")
+		)
+		(pin "2"
+			(uuid "9fb952d2-0804-440b-8237-38d191d2cbe5")
+		)
+		(instances
+			(project "jacobi"
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c4a"
+					(reference "R215")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c50"
+					(reference "R315")
+					(unit 1)
+				)
+				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c56"
+					(reference "R415")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(symbol
 		(lib_id "Device:C")
 		(at 231.14 36.83 0)
@@ -4032,7 +4524,7 @@
 		(dnp no)
 		(uuid "00000000-0000-0000-0000-00005d16687b")
 		(property "Reference" "C207"
-			(at 241.3 43.18 90)
+			(at 237.49 35.56 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4085,7 +4577,7 @@
 				)
 			)
 		)
-		(property "Part#" ""
+		(property "Part#" "GYA1J560MCQ1GS"
 			(at 254 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -6537,104 +7029,6 @@
 				)
 				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c56"
 					(reference "U401")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 247.65 36.83 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "00000000-0000-0000-0000-00005dbb0b4e")
-		(property "Reference" "C209"
-			(at 248.92 43.18 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "56u"
-			(at 248.92 35.56 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_10x10"
-			(at 248.6152 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 247.65 36.83 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 247.65 36.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part#" ""
-			(at 261.62 36.83 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b1bb9cf7-0a4d-4909-a0af-46351ec77021")
-		)
-		(pin "2"
-			(uuid "bd3b02be-de26-4bdc-a64c-72e6159cee34")
-		)
-		(instances
-			(project "jacobi"
-				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c4a"
-					(reference "C209")
-					(unit 1)
-				)
-				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c50"
-					(reference "C309")
-					(unit 1)
-				)
-				(path "/7dfd9a06-4533-4a16-8d73-d523a3cbd82d/00000000-0000-0000-0000-00004850b001/00000000-0000-0000-0000-00005db60c56"
-					(reference "C409")
 					(unit 1)
 				)
 			)

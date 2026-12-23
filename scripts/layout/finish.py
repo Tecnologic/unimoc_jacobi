@@ -212,8 +212,8 @@ def finish(B):
             b.Delete(d)
     S = Silk(b)
     # board marking first so that it gets its place
-    for text, x, y, h in (('UNIMOC JACOBI', 208.0, 132.6, 1.5), ('rev 0.3', 208.0, 134.9, 1.5),
-                          ('UNIMOC JACOBI', 353.0, 60.3, 1.0), ('rev 0.3', 353.0, 61.8, 1.0)):
+    for text, x, y, h in (('UNIMOC JACOBI', 208.0, 132.6, 1.5), ('rev 0.4', 208.0, 134.9, 1.5),
+                          ('UNIMOC JACOBI', 353.0, 60.3, 1.0), ('rev 0.4', 353.0, 61.8, 1.0)):
         w = len(text) * h * CHAR
         add_text(b, text, x, y, 0, h, 0.15 * h / 1.0 if h <= 1.0 else 0.25)
         S.box(x - w / 2, y - h * 0.65, x + w / 2, y + h * 0.65, 0.1)

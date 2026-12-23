@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "MCU: STM32H743VIT6")
-		(date "2026-11-04")
-		(rev "1")
+		(date "2026-12-23")
+		(rev "0.4")
 		(company "ThunderDrive")
 	)
 	(lib_symbols

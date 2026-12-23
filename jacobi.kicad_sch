@@ -6,6 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Jacobi")
+		(date "2026-12-23")
+		(rev "0.4")
 		(comment 1 "unimoc Jacobi: 48V / 50A drive, logic board + power board")
 	)
 	(lib_symbols)

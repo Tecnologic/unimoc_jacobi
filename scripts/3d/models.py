@@ -1,12 +1,13 @@
 """3D models (STEP) for the parts in footprints/jacobi.pretty that have no KiCad library model.
 
-Run: python3 scripts/3d/models.py   (needs cadquery: pip install cadquery)
+Run: python3 scripts/3d/models.py [function ...]   (needs cadquery and ezdxf; no name = all models)
 Output: 3dmodels/jacobi.3dshapes/*.step
 
 KiCad model frame: origin = footprint origin, Z = 0 on the board top, mm,
 +Y of the model = -Y of the footprint (KiCad flips Y between the 2D and 3D view).
 Every dimension below comes from the datasheet named in the function.
 """
+import sys
 from pathlib import Path
 import cadquery as cq
 
@@ -17,6 +18,9 @@ COPPER = cq.Color(0.80, 0.50, 0.25)
 MOLD = cq.Color(0.10, 0.10, 0.10)
 ALLOY = cq.Color(0.45, 0.42, 0.38)
 STEEL = cq.Color(0.60, 0.62, 0.65)
+FERRITE = cq.Color(0.28, 0.28, 0.30)
+CERAMIC = cq.Color(0.35, 0.28, 0.20)
+GOLD = cq.Color(0.85, 0.68, 0.30)
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -98,6 +102,108 @@ def dfn5x6_ncep6080ag():
     save(asm, 'DFN5x6-8L_NCEP6080AG')
 
 
+def usb_c_hro():
+    """HRO TYPE-C-31-M-12, datasheets/ubs-c-connector.pdf (J602).
+
+    Shell 8.94 x 3.16 (opening 8.34 x 2.56), top at 3.26, 7.35 long, contacts 0.40 longer.
+    16 contacts 0.20 wide, legs 8.64 apart at 2.60 and 6.77 from the front, 0.80 and 1.10
+    wide, 1.01 below the board top, pegs d 0.50, 5.78 apart at 6.28 from the front.
+    Front at footprint Y +3.65 (leg holes at +1.05 and -3.13). Not dimensioned, taken from
+    the picture: tongue 6.7 wide, 4.5 long, depth of the opening 6.2, pegs 0.6 long.
+    """
+    front, top = -3.65, 3.26
+    zc = top - 3.16 / 2
+
+    def slot(w, h, y0, y1):                     # rounded profile along Y
+        return cq.Workplane('XZ', origin=(0, y0, zc)).slot2D(w, h).extrude(-(y1 - y0))
+    shell = slot(8.94, 3.16, front, front + 7.35).cut(slot(8.34, 2.56, front - 1, front + 6.2))
+    for s in (-1, 1):
+        for d, w in ((2.60, 0.80), (6.77, 1.10)):
+            y = front + d
+            shell = shell.union(box(s * 4.32 - 0.15, s * 4.32 + 0.15, y - w / 2, y + w / 2, -1.01, zc))
+    tongue = box(-3.35, 3.35, front + 1.7, front + 6.3, zc - 0.35, zc + 0.35)
+    for x in (-2.89, 2.89):
+        tongue = tongue.union(cq.Workplane('XY').center(x, front + 6.28).circle(0.25).extrude(0.8).translate((0, 0, -0.6)))
+    pins = None
+    for x in (0.25, 0.75, 1.25, 1.75, 2.275, 2.525, 3.075, 3.325):
+        for s in (-1, 1):
+            c = box(s * x - 0.10, s * x + 0.10, front + 7.0, front + 7.75, 0, 0.15)
+            pins = c if pins is None else pins.union(c)
+    asm = cq.Assembly(name='TYPE-C-31-M-12')
+    asm.add(shell, name='shell', color=TIN)
+    asm.add(tongue, name='tongue', color=MOLD)
+    asm.add(pins, name='contacts', color=GOLD)
+    save(asm, 'USB_C_Receptacle_HRO_TYPE-C-31-M-12')
+
+
+def inductor_smnr8040():
+    """SXN SMNR8040, datasheets/SMNR8040-331MT.pdf page 2, Fig. 2 (L502): A 8.0, B 8.0,
+    C 4.0 max (used as height), D 4.0 between the terminals, E 6.3 terminal width.
+    Drum core with resin between the flanges; flange thickness and corner notches are
+    not dimensioned, taken from the picture.
+    """
+    A, B, C, D, E = 8.0, 8.0, 4.0, 4.0, 6.3
+    t = 0.05
+    fl = lambda z0, z1: box(-A / 2, A / 2, -B / 2, B / 2, z0, z1).edges('|Z').chamfer(0.8)
+    core = fl(t, 1.1).union(fl(C - 1.0, C))
+    resin = cq.Workplane('XY').circle(3.7).extrude(C - 1.0 - 1.1).translate((0, 0, 1.1))
+    term = None
+    for s in (-1, 1):
+        x0, x1 = sorted((s * D / 2, s * A / 2))
+        p = box(x0, x1, -E / 2, E / 2, 0, t)
+        term = p if term is None else term.union(p)
+    asm = cq.Assembly(name='SMNR8040')
+    asm.add(core, name='core', color=FERRITE)
+    asm.add(resin, name='resin', color=MOLD)
+    asm.add(term, name='terminals', color=TIN)
+    save(asm, 'L_SXN_SMNR8040')
+
+
+def oscillator_sg310():
+    """Epson SG-310 (Q33310F70051500), datasheets/Epson Q33310F70051500.pdf (X601):
+    3.2 x 2.5 x 1.05, pads 0.9 x 0.7 at +-1.1 / +-0.8, pin 1 at footprint -X, +Y.
+    The lid (2.8 x 2.1 x 0.2) is not dimensioned, taken from the picture.
+    """
+    body = box(-1.6, 1.6, -1.25, 1.25, 0.02, 0.85).edges('|Z').chamfer(0.15)
+    lid = box(-1.4, 1.4, -1.05, 1.05, 0.85, 1.05).edges('|Z').fillet(0.3)
+    lid = lid.cut(cq.Workplane('XY').circle(0.15).extrude(0.1).translate((-1.0, -0.65, 1.02)))   # pin 1 mark
+    pads = None
+    for x in (-1.1, 1.1):
+        for y in (-0.8, 0.8):
+            p = box(x - 0.45, x + 0.45, y - 0.35, y + 0.35, 0, 0.02)
+            pads = p if pads is None else pads.union(p)
+    asm = cq.Assembly(name='SG-310')
+    asm.add(body, name='body', color=CERAMIC)
+    asm.add(lid, name='lid', color=TIN)
+    asm.add(pads, name='pads', color=GOLD)
+    save(asm, 'Oscillator_Epson_SG-310_3.2x2.5mm')
+
+
+def optocoupler_tlp291():
+    """Toshiba TLP291, package 11-3C1, datasheets/TLP291.pdf page 1 (U1102): body
+    4.55 x 2.6, 2.1 high, 0.1 above the board, 7.0 over the leads, leads 0.38 x 0.15
+    on 1.27 mm, foot 0.5 min (0.6 used). Pin 1 at footprint -X, -Y.
+    """
+    X, Y, H, st, W, b, c, foot = 4.55, 2.6, 2.1, 0.1, 7.0, 0.38, 0.15, 0.6
+    zl = 1.1                                    # height where the leads leave the body, from the picture
+    lo = cq.Workplane('XY', origin=(0, 0, zl)).rect(X, Y).extrude(-(zl - st), taper=6)
+    hi = cq.Workplane('XY', origin=(0, 0, zl)).rect(X, Y).extrude(H - zl, taper=6)
+    mold = lo.union(hi)
+    mold = mold.cut(cq.Workplane('XY').circle(0.3).extrude(0.1).translate((-1.55, 0.6, H - 0.05)))   # pin 1 mark
+    leads = None
+    for s in (-1, 1):
+        for y in (-0.635, 0.635):
+            tip, knee = s * W / 2, s * (W / 2 - foot)
+            for xa, xb, z0, z1 in ((tip, knee, 0, c), (knee, knee + s * c, 0, zl + c / 2),
+                                   (knee + s * c, s * (X / 2 - 0.1), zl - c / 2, zl + c / 2)):
+                p = box(min(xa, xb), max(xa, xb), y - b / 2, y + b / 2, z0, z1)
+                leads = p if leads is None else leads.union(p)
+    asm = cq.Assembly(name='TLP291')
+    asm.add(mold, name='mold', color=MOLD)
+    asm.add(leads, name='leads', color=TIN)
+    save(asm, 'SO-4_Toshiba_TLP291')
+
+
 # ---------------------------------------------------------------- housing
 # Stack under the power board (owner, 2026-12-23): enclosure floor, 10 mm
 # aluminium block (mechanical/KühlerUNIMOC10mmAlu.dxf), power board. The block
@@ -145,9 +251,10 @@ def cooler_block():
     save(asm, 'Cooler_UNIMOC_10mm_Alu')
 
 
+MODELS = (terminal_m3, shunt_3920, dfn5x6_ncep6080ag, usb_c_hro, inductor_smnr8040, oscillator_sg310,
+          optocoupler_tlp291, enclosure, cooler_block)
+
 if __name__ == '__main__':
-    terminal_m3()
-    shunt_3920()
-    dfn5x6_ncep6080ag()
-    enclosure()
-    cooler_block()
+    for f in MODELS:
+        if len(sys.argv) < 2 or f.__name__ in sys.argv[1:]:
+            f()

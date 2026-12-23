@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Power board")
-		(date "2026-11-05")
-		(rev "1")
+		(date "2026-12-23")
+		(rev "0.4")
 		(company "ThunderDrive")
 	)
 	(lib_symbols)

@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Power supply 3: 12 V -> 3V3 analog (LP2985)")
-		(date "2019-06-29")
-		(rev "1")
+		(date "2026-12-23")
+		(rev "0.4")
 		(company "ThunderDrive")
 	)
 	(lib_symbols

@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Power supply 2: 12 V -> 3V3 digital (LMR12010 buck)")
-		(date "2019-06-29")
-		(rev "1")
+		(date "2026-12-23")
+		(rev "0.4")
 		(company "ThunderDrive")
 	)
 	(lib_symbols

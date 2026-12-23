@@ -221,5 +221,5 @@ PC13–PC15, PD3–PD11, PD15, PE6–PE14, PH1.
    injected trigger from TIM1 for ADC1 to ADC3.
 3. Silicon revision of the parts at hand (V: 480 MHz, Y: 400 MHz).
 4. ERC: the two VCAP pins (48 and 73) are "power output" in the KiCad symbol, so tying them
-   together gives two `pin_to_pin` errors. They are correct; exclude them in
-   the ERC dialog.
+   together gives two `pin_to_pin` errors. They are correct and
+   excluded in `jacobi.kicad_pro`.
